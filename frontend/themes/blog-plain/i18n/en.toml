@@ -39,6 +39,7 @@ back             = "Back"
 all = "All"
 
 [item]
+draft             = "Draft"
 ai_written        = "AI-assisted"
 original_language = "Shown in the language it was written in"
 

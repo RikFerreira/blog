@@ -17,6 +17,9 @@
 {%- endif %}
 
         <div class="post-badges">
+{%- if item.draft %}
+          <span class="badge badge-draft" {{ ui('item.draft') }}>{{ t('item.draft') }}</span>
+{%- endif %}
 {%- if item.languages | length < settings.languages | length %}
           <span class="badge" {{ ui('item.original_language') }}>{{ t('item.original_language') }}</span>
 {%- endif %}

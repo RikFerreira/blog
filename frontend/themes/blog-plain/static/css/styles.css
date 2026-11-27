@@ -805,3 +805,14 @@ h1, h2, h3, p, figure {
     margin-left: 0;
   }
 }
+
+/* Draft marker. Only ever visible in a preview build, so it is loud on
+   purpose: the one thing it has to do is stop you mistaking an unpublished
+   item for a published one. */
+.badge-draft {
+  color: var(--paper);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

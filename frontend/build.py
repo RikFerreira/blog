@@ -45,6 +45,7 @@ ITEM_KEYS = frozenset(
         "tags",
         "language",
         "ai_written",
+        "draft",
         "external_link",
         "source_repo",
         "aoi_wkt",
@@ -106,6 +107,7 @@ class Item:
     source_repo: str | None = None
     doi: str | None = None
     ai_written: bool = False
+    draft: bool = False
 
     @property
     def languages(self) -> list[str]:
@@ -304,8 +306,13 @@ def _coerce_date(value, where: str) -> dt.date:
 # ---------------------------------------------------------------------------
 
 
-def load_site(content_dir: Path) -> Site:
-    """Read the whole content tree, or raise ContentError naming the file at fault."""
+def load_site(content_dir: Path, include_drafts: bool = False) -> Site:
+    """Read the whole content tree, or raise ContentError naming the file at fault.
+
+    Drafts are dropped here rather than at render time, so every later step —
+    listings, the homepage, the AOI map, the assets — sees one list of items
+    and cannot disagree about which are published.
+    """
     content_dir = Path(content_dir)
     index = content_dir / "index.toml"
     if not index.is_file():
@@ -318,7 +325,7 @@ def load_site(content_dir: Path) -> Site:
     for directory in sorted(p for p in content_dir.iterdir() if p.is_dir()):
         if directory.name.startswith(".") or directory.name in RESERVED_DIRS:
             continue
-        section = _load_section(directory, settings, content_dir)
+        section = _load_section(directory, settings, content_dir, include_drafts)
         sections[section.name] = section
 
     return Site(settings=settings, sections=sections, content_dir=content_dir)
@@ -335,7 +342,9 @@ def _validate_settings(settings: Settings) -> None:
         )
 
 
-def _load_section(directory: Path, settings: Settings, content_dir: Path) -> Section:
+def _load_section(
+    directory: Path, settings: Settings, content_dir: Path, include_drafts: bool = False
+) -> Section:
     name = directory.name
     toml_path = directory / f"{name}.toml"
     if not toml_path.is_file():
@@ -360,7 +369,10 @@ def _load_section(directory: Path, settings: Settings, content_dir: Path) -> Sec
         for item_dir in sorted(p for p in directory.iterdir() if p.is_dir()):
             if item_dir.name.startswith("."):
                 continue
-            section.items.append(_load_item(item_dir, name, settings, content_dir))
+            item = _load_item(item_dir, name, settings, content_dir)
+            if item.draft and not include_drafts:
+                continue
+            section.items.append(item)
         _sort_items(section)
 
     return section
@@ -440,6 +452,7 @@ def _load_item(item_dir: Path, section_name: str, settings: Settings, content_di
         source_repo=_optional_str(meta, "source_repo", where),
         doi=_doi(meta, where),
         ai_written=_flag(meta, "ai_written", where),
+        draft=_flag(meta, "draft", where),
     )
 
 
@@ -1324,6 +1337,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--themes", type=Path, default=here / "themes")
     parser.add_argument("--out", type=Path, default=here / "site")
     parser.add_argument(
+        "--drafts",
+        action="store_true",
+        help="render items marked draft as well, for a local preview",
+    )
+    parser.add_argument(
         "--vendor",
         action="store_true",
         help="download the pinned third-party browser code and exit",
@@ -1340,7 +1358,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
-        site = load_site(args.content)
+        site = load_site(args.content, include_drafts=args.drafts)
         theme = load_theme(args.themes / site.settings.theme, site.settings)
         written = render_site(site, theme, args.out)
         copied = copy_assets(site, theme, args.out)
@@ -1348,7 +1366,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
-    print(f"{len(written)} page(s) and {len(copied)} asset(s) written to {args.out}")
+    drafts = sum(item.draft for item in site.items())
+    note = f", {drafts} draft(s) included" if drafts else ""
+    print(f"{len(written)} page(s) and {len(copied)} asset(s) written to {args.out}{note}")
     return 0
 
 

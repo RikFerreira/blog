@@ -39,6 +39,7 @@ back             = "Voltar"
 all = "Todas"
 
 [item]
+draft             = "Rascunho"
 ai_written        = "Com apoio de IA"
 original_language = "Exibido no idioma em que foi escrito"
 

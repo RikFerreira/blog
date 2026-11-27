@@ -51,6 +51,7 @@ cover: assets/image.png
 tags: [Remote Sensing, Sentinel-2]
 language: en
 ai_written: false
+draft: false
 external_link: https://external-link.com/
 source_repo: https://git-repo.com/
 aoi_wkt: POLYGON ((...))
@@ -72,6 +73,18 @@ exported once from elsewhere while the front matter is maintained here.
 `title` is required in every language file. The file in the default language
 is the primary one and supplies the rest — `date`, `tags`, `cover` and the
 others describe the item, not one translation of it.
+
+### Drafts
+
+`draft: true` keeps an item out of the build: no page, no listing row, no
+tags in the filter bar, no geometry on the map, none of its assets copied.
+The files stay where they are, to be finished and published by flipping the
+flag. Leaving the key out publishes the item.
+
+To see a draft before publishing it, build with `--drafts`. Drafts then
+render like anything else, marked with a badge in the listing and on the
+page so a preview cannot be mistaken for the live site. The image build
+never passes that flag.
 
 ### Two languages, one URL
 
