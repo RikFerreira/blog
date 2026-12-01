@@ -41,6 +41,7 @@ all = "Todas"
 [item]
 draft             = "Rascunho"
 ai_written        = "Com apoio de IA"
+human_written     = "Escrito por humano"
 original_language = "Exibido no idioma em que foi escrito"
 
 [cv]

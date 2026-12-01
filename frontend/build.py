@@ -635,7 +635,7 @@ class Theme:
 
     # -- icons --------------------------------------------------------------
 
-    def icon(self, name: str, size: int = 15) -> Markup:
+    def icon(self, name: str, size: int = 18) -> Markup:
         definition = self.icons.get(name)
         if definition is None:
             raise ContentError(

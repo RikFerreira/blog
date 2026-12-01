@@ -60,3 +60,11 @@ linecap = "square"
 [icons.printer]
 body = '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="8"/>'
 linecap = "square"
+
+[icons.ai]
+body = '<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/>'
+linecap = "square"
+
+[icons.pen]
+body = '<path d="M17 3l4 4L8 20H4v-4L17 3z"/>'
+linecap = "square"

@@ -210,16 +210,16 @@ h1, h2, h3, p, figure {
 .icon-row {
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin-left: -6px;
+  gap: 4px;
+  margin-left: -8px;
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   color: var(--muted);
   transition: color 0.12s ease;
 }
@@ -335,12 +335,57 @@ h1, h2, h3, p, figure {
   align-self: stretch;
 }
 
-.media-actions {
+.media-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 2px;
-  padding-top: 8px;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 12px;
+}
+
+.media-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Segmented control group for item actions */
+.media-actions,
+.post-actions {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  background-color: var(--paper);
+}
+
+.media-actions:empty,
+.post-actions:empty {
+  display: none;
+}
+
+.media-actions .icon-btn,
+.post-actions .icon-btn {
+  width: 32px;
+  height: 28px;
+  color: var(--ink);
+  border-right: 1px solid rgba(17, 17, 17, 0.16);
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.media-actions .icon-btn:last-child,
+.post-actions .icon-btn:last-child {
+  border-right: 0;
+}
+
+.media-actions .icon-btn:hover,
+.media-actions .icon-btn.is-active,
+.post-actions .icon-btn:hover,
+.post-actions .icon-btn.is-active {
+  color: var(--paper);
+  background-color: var(--ink);
 }
 
 @media (min-width: 640px) {
@@ -351,6 +396,10 @@ h1, h2, h3, p, figure {
 }
 
 .item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--faint);
@@ -606,11 +655,15 @@ h1, h2, h3, p, figure {
   color: var(--faint);
 }
 
-.post-actions {
+.post-meta-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 2px;
-  margin-top: 20px;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
 }
 
 /* Badges: original language, AI assistance, tags. */
@@ -619,7 +672,6 @@ h1, h2, h3, p, figure {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 14px;
 }
 
 .post-badges:empty {
@@ -627,16 +679,45 @@ h1, h2, h3, p, figure {
 }
 
 .badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1;
-  padding: 4px 8px;
+  padding: 0 9px;
   color: var(--muted);
   border: 1px solid var(--rule);
 }
 
 .badge-tag {
-  color: var(--faint);
+  color: var(--muted);
+  background-color: var(--paper-subtle);
+  border-color: var(--rule);
+}
+
+/* Solid semantic authorship badges */
+.badge-solid {
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.badge-solid svg {
+  flex-shrink: 0;
+}
+
+.badge-solid.badge-ai {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.badge-solid.badge-human {
+  background-color: #1f4d3f;
+  border-color: #1f4d3f;
 }
 
 /* Rendered Markdown. The handoff only ever shows paragraphs; everything else

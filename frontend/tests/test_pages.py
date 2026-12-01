@@ -326,6 +326,40 @@ def test_the_date_is_written_in_both_languages(rendered):
     assert 'data-en="Oct 2026" data-pt="Out 2026"' in html
 
 
+def test_ai_written_item_shows_the_ai_badge_in_listings_and_on_its_page(
+    make_content, theme_dir, tmp_path
+):
+    root = make_content(
+        {
+            "posts/posts.toml": SECTION_WITH_TAG_FILTER,
+            "posts/human/content.en.md": _post("Human", "2026-01-01", extra="ai_written: false\n"),
+            "posts/assisted/content.en.md": _post(
+                "Assisted", "2026-02-01", extra="ai_written: true\n"
+            ),
+        }
+    )
+    site = load_site(root)
+    theme = load_theme(theme_dir, site.settings)
+    out = tmp_path / "out"
+    render_site(site, theme, out)
+
+    listing = (out / "posts" / "index.html").read_text("utf-8")
+    assert listing.count("badge-ai") == 1
+    assert listing.count("badge-human") == 1
+    assert 'data-en="AI-assisted" data-pt="Com apoio de IA"' in listing
+    assert 'data-en="Human-written" data-pt="Escrito por humano"' in listing
+
+    home = (out / "index.html").read_text("utf-8")
+    assert "badge-ai" in home
+
+    assisted_page = (out / "posts" / "assisted" / "index.html").read_text("utf-8")
+    human_page = (out / "posts" / "human" / "index.html").read_text("utf-8")
+    assert "badge-ai" in assisted_page
+    assert "badge-human" not in assisted_page
+    assert "badge-human" in human_page
+    assert "badge-ai" not in human_page
+
+
 # --------------------------------------------------------------------------
 # cv
 # --------------------------------------------------------------------------

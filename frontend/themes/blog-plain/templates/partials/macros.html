@@ -11,14 +11,23 @@
 
 {% macro actions(item, section) -%}
 {%- if section.kind == 'publication' -%}
-{%- if item.citation %}<button type="button" class="icon-btn" data-cite-target="cite-{{ item.slug }}" {{ action('action.cite') }}>{{ icon('quote') }}</button>{% endif %}
-{%- if item.doi %}<a href="{{ item.doi_url }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.doi') }}>{{ icon('pdf', 14) }}</a>{% endif %}
-{%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.open') }}>{{ icon('external', 14) }}</a>{% endif %}
+{%- if item.citation %}<button type="button" class="icon-btn" data-cite-target="cite-{{ item.slug }}" {{ action('action.cite') }}>{{ icon('quote', 16) }}</button>{% endif %}
+{%- if item.doi %}<a href="{{ item.doi_url }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.doi') }}>{{ icon('pdf', 16) }}</a>{% endif %}
+{%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.open') }}>{{ icon('external', 16) }}</a>{% endif %}
 {%- elif section.kind == 'project' -%}
-{%- if item.source_repo %}<a href="{{ item.source_repo }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.source_code') }}>{{ icon('code') }}</a>{% endif %}
-{%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.open') }}>{{ icon('external', 14) }}</a>{% endif %}
+{%- if item.source_repo %}<a href="{{ item.source_repo }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.source_code') }}>{{ icon('code', 16) }}</a>{% endif %}
+{%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="icon-btn" {{ action('action.open') }}>{{ icon('external', 16) }}</a>{% endif %}
 {%- else -%}
-<a href="{{ url(item.url) }}" class="icon-btn" {{ action('action.read_post') }}>{{ icon('external', 14) }}</a>
+<a href="{{ url(item.url) }}" class="icon-btn" {{ action('action.read_post') }}>{{ icon('external', 16) }}</a>
+{%- endif -%}
+{%- endmacro %}
+
+
+{% macro authorship_badge(item) -%}
+{%- if item.ai_written -%}
+<span class="badge badge-solid badge-ai">{{ icon('ai', 13) }}<span {{ ui('item.ai_written') }}>{{ t('item.ai_written') }}</span></span>
+{%- else -%}
+<span class="badge badge-solid badge-human">{{ icon('pen', 13) }}<span {{ ui('item.human_written') }}>{{ t('item.human_written') }}</span></span>
 {%- endif -%}
 {%- endmacro %}
 
@@ -26,7 +35,7 @@
 {% macro cite_block(item, citation) -%}
           <div id="cite-{{ item.slug }}" class="cite-block hidden">
             <p id="cite-{{ item.slug }}-text">{{ citation }}</p>
-            <button type="button" class="icon-btn" data-copy-target="cite-{{ item.slug }}-text" {{ action('action.copy_citation') }}>{{ icon('copy', 13) }}</button>
+            <button type="button" class="icon-btn" data-copy-target="cite-{{ item.slug }}-text" {{ action('action.copy_citation') }}>{{ icon('copy', 16) }}</button>
           </div>
 {%- endmacro %}
 
@@ -40,7 +49,7 @@
             <div class="media-body">
               <div>
                 <div class="item-meta">
-{%- if item.draft %}<span class="badge badge-draft" {{ ui('item.draft') }}>{{ t('item.draft') }}</span> {% endif %}
+{%- if item.draft %}<span class="badge badge-draft" {{ ui('item.draft') }}>{{ t('item.draft') }}</span>{% endif %}
 <span {{ bi(line) }}>{{ line[default_lang] }}</span></div>
                 <div class="item-title">
 {%- if linked %}<a href="{{ url(item.url) }}" {{ bi(title) }}>{{ title[default_lang] }}</a>
@@ -50,7 +59,15 @@
                 <p class="item-summary" {{ bi(subtitle) }}>{{ subtitle[default_lang] }}</p>
 {%- endif %}
               </div>
-              <div class="media-actions">{{ actions(item, section) }}</div>
+              <div class="media-footer">
+                <div class="media-tags">
+                  {{ authorship_badge(item) }}
+{%- for tag in item.tags[:2] %}
+                  <span class="badge badge-tag">{{ tag }}</span>
+{%- endfor %}
+                </div>
+                <div class="media-actions">{{ actions(item, section) }}</div>
+              </div>
             </div>
           </div>
 {%- if citation %}
@@ -70,7 +87,7 @@
           <div class="section-head">
             <h2 class="section-title" {{ ui(title_key) }}>{{ t(title_key) }}</h2>
 {%- if href %}
-            <a href="{{ url(href) }}" class="icon-btn" {{ action(action_key) }}>{{ icon('arrow_right', 14) }}</a>
+            <a href="{{ url(href) }}" class="icon-btn" {{ action(action_key) }}>{{ icon('arrow_right', 17) }}</a>
 {%- endif %}
           </div>
 {%- endmacro %}
