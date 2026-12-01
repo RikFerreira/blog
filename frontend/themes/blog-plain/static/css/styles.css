@@ -711,8 +711,8 @@ h1, h2, h3, p, figure {
 }
 
 .badge-solid.badge-ai {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: #1d4e78;
+  border-color: #1d4e78;
 }
 
 .badge-solid.badge-human {
