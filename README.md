@@ -163,9 +163,10 @@ repository is housekeeping, not secrecy.
 requests build without pushing. Set the repository variables `SITE_BASE_URL`
 and `MAP_TILES_KEY` under Settings, Secrets and variables, Actions, Variables.
 
-A push here is not a deploy. The host's compose file in `RikFerreira/webgis`
-pins `ghcr.io/rikferreira/blog:sha-<short>`, so rikalves.com keeps serving the
-old commit until that pin is moved.
+The host's compose file in `RikFerreira/webgis` tracks
+`ghcr.io/rikferreira/blog:latest`, so a push to `main` is picked up once the
+image build finishes and the host pulls the new tag. The `sha-<short>` tags
+remain published for pinning or rollback.
 
 ## The previous site
 
