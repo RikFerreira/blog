@@ -310,8 +310,10 @@ def test_an_item_written_in_one_language_says_so(rendered):
 
 
 def test_an_item_page_shows_its_cover_when_it_has_one(rendered):
+    import re
+
     html = read(rendered, "posts/hello-world/index.html")
-    assert 'src="/posts/hello-world/assets/cover.png"' in html
+    assert re.search(r'src="/posts/hello-world/assets/cover\.[0-9a-f]{8}\.png"', html)
 
 
 def test_an_item_page_offers_a_way_back_to_its_section(rendered):

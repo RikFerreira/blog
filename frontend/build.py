@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -563,6 +564,7 @@ class Theme:
     settings: Settings
     translations: dict[str, dict]
     icons: dict[str, dict]
+    asset_urls: dict[str, str] = field(default_factory=dict)
     env: Environment = field(init=False)
 
     def __post_init__(self) -> None:
@@ -654,7 +656,9 @@ class Theme:
 
     def url(self, path: str) -> str:
         base = self.settings.base_url or "/"
-        return f"{base.rstrip('/')}/{path.lstrip('/')}"
+        logical = path.lstrip("/")
+        resolved = self.asset_urls.get(logical, logical)
+        return f"{base.rstrip('/')}/{resolved}"
 
     # -- rendering ----------------------------------------------------------
 
@@ -1094,6 +1098,7 @@ def json_for_script(payload) -> Markup:
 def render_site(site: Site, theme: Theme, out_dir: Path) -> list[Path]:
     """Write every page. Returns the paths written, in the order written."""
     out_dir = Path(out_dir)
+    theme.asset_urls = asset_manifest(site, theme)
     written = []
 
     written.append(_write(out_dir / "index.html", _render_home(site, theme)))
@@ -1267,24 +1272,66 @@ def vendor_assets(vendor_file: Path, out_dir: Path) -> list[Path]:
 # ---------------------------------------------------------------------------
 
 
-def copy_assets(site: Site, theme: Theme, out_dir: Path) -> list[Path]:
-    """Copy the theme's static files and everything content/ ships with.
+FINGERPRINT_LEN = 8
+_FINGERPRINT_RE = re.compile(r"^[0-9a-f]{8}$")
 
-    Covers are cropped by CSS rather than resized here, so no image is
-    processed: this is a copy, skipping files the output already has.
+
+def _fingerprinted(relative: Path, source: Path) -> str:
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()[:FINGERPRINT_LEN]
+    return relative.with_name(f"{relative.stem}.{digest}{relative.suffix}").as_posix()
+
+
+def asset_manifest(site: Site, theme: Theme) -> dict[str, str]:
+    """Map logical asset paths to content-hashed filenames.
+
+    Theme static files (CSS/JS) and item covers are always referenced via
+    theme.url(), so fingerprinting them gives instant cache busting across
+    Cloudflare and browsers while allowing immutable 1-year caching.
     """
-    out_dir = Path(out_dir)
-    copied: list[Path] = []
-
-    copied += _copy_tree(theme.path / "static", out_dir)
-    copied += _copy_tree(site.content_dir / "assets", out_dir / "assets")
+    manifest: dict[str, str] = {}
+    static_dir = theme.path / "static"
+    if static_dir.is_dir():
+        for path in sorted(static_dir.rglob("*")):
+            if path.is_file():
+                rel = path.relative_to(static_dir)
+                manifest[rel.as_posix()] = _fingerprinted(rel, path)
 
     for section in site.collections():
         for item in section.items:
+            if not item.cover:
+                continue
+            cover_source = item.source_dir / item.cover
+            if cover_source.is_file():
+                rel = Path(section.name) / item.slug / item.cover
+                manifest[rel.as_posix()] = _fingerprinted(rel, cover_source)
+
+    return manifest
+
+
+def copy_assets(site: Site, theme: Theme, out_dir: Path) -> list[Path]:
+    """Copy the theme's static files and everything content/ ships with.
+
+    Theme static files and item covers are written under their content-hashed
+    names so caches can hold them as immutable. Everything else keeps its
+    logical name. Unchanged files are skipped.
+    """
+    out_dir = Path(out_dir)
+    manifest = asset_manifest(site, theme)
+    copied: list[Path] = []
+
+    copied += _copy_tree(theme.path / "static", out_dir, out_dir, manifest=manifest)
+    copied += _copy_tree(site.content_dir / "assets", out_dir / "assets", out_dir)
+
+    for section in site.collections():
+        for item in section.items:
+            prefix = Path(section.name) / item.slug
             copied += _copy_tree(
                 item.source_dir,
-                out_dir / section.name / item.slug,
+                out_dir / prefix,
+                out_dir,
                 skip=_is_markdown_source,
+                manifest=manifest,
+                prefix=prefix,
             )
 
     return copied
@@ -1294,7 +1341,34 @@ def _is_markdown_source(path: Path) -> bool:
     return path.name.startswith(CONTENT_FILE_PREFIX) and path.suffix == CONTENT_FILE_SUFFIX
 
 
-def _copy_tree(source: Path, target: Path, skip=None) -> list[Path]:
+def _prune_stale_fingerprints(destination: Path, logical_name: str) -> None:
+    """Remove superseded hashed (or unhashed) copies of the same asset."""
+    parent = destination.parent
+    if not parent.is_dir():
+        return
+    base = Path(logical_name)
+    for sibling in parent.iterdir():
+        if sibling == destination or not sibling.is_file():
+            continue
+        if sibling.name == logical_name:
+            sibling.unlink()
+            continue
+        if sibling.suffix != base.suffix:
+            continue
+        stem = sibling.stem
+        prefix = f"{base.stem}."
+        if stem.startswith(prefix) and _FINGERPRINT_RE.match(stem[len(prefix) :]):
+            sibling.unlink()
+
+
+def _copy_tree(
+    source: Path,
+    target: Path,
+    out_root: Path,
+    skip=None,
+    manifest: dict[str, str] | None = None,
+    prefix: Path = Path(),
+) -> list[Path]:
     if not source.is_dir():
         return []
 
@@ -1302,7 +1376,12 @@ def _copy_tree(source: Path, target: Path, skip=None) -> list[Path]:
     for path in sorted(source.rglob("*")):
         if not path.is_file() or (skip and skip(path)):
             continue
-        destination = target / path.relative_to(source)
+        rel = path.relative_to(source)
+        logical = (prefix / rel).as_posix()
+        hashed = manifest.get(logical) if manifest else None
+        destination = (out_root / hashed) if hashed else (target / rel)
+        if hashed:
+            _prune_stale_fingerprints(destination, rel.name)
         if _is_current(path, destination):
             continue
         destination.parent.mkdir(parents=True, exist_ok=True)
