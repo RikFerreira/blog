@@ -3,7 +3,7 @@ title: "Diagnóstico hidroambiental para subsidiar a elaboração de projetos e 
 date: 2026-09-09
 tags: [Watershed Management, Hydro-environmental Interventions, Minas Gerais]
 language: pt
-ai_written: false
+ai_written: true
 citation: cite.bib
 doi: https://doi.org/10.70597/vozes.v14i29.1582
 # Approximate extent of the Bico da Pedra contribution area, in the

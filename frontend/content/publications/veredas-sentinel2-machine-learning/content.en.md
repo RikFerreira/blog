@@ -5,7 +5,7 @@ date: 2026-09-23
 cover: assets/cover.jpg
 tags: [Remote Sensing, Machine Learning, Wetlands, Sentinel-2, Cerrado]
 language: en
-ai_written: false
+ai_written: true
 citation: cite.bib
 doi: https://doi.org/10.5281/zenodo.22885603
 # Approximate extent of the Pandeiros river basin, northern Minas Gerais.

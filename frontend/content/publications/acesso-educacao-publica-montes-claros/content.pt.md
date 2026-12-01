@@ -4,7 +4,7 @@ date: 2020-12-04
 cover: assets/cover.jpg
 tags: [Spatial Analysis, Education, Urban Geography]
 language: pt
-ai_written: false
+ai_written: true
 citation: cite.bib
 doi: https://doi.org/10.34019/2236-837X.2020.v10.31237
 # Approximate extent of the municipality of Montes Claros.

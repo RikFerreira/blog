@@ -4,7 +4,7 @@ date: 2021-10-15
 cover: assets/cover.jpg
 tags: [Urban Mobility, Accessibility, Urban Geography]
 language: pt
-ai_written: false
+ai_written: true
 citation: cite.bib
 # Approximate extent of the historic centre of Montes Claros.
 # Replace with the real geometry when it is exported from GIS.

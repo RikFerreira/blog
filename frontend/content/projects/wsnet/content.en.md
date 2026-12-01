@@ -5,7 +5,7 @@ date: 2026-07-23
 cover: assets/wsnet.jpg
 tags: [WebGIS]
 language: en
-ai_written: false
+ai_written: true
 external_link: https://wsnet.rikalves.com/
 source_repo: https://github.com/RikFerreira/wsnet
 ---

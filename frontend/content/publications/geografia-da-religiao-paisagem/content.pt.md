@@ -4,7 +4,7 @@ date: 2021-06-30
 cover: assets/cover.jpg
 tags: [Geography of Religion, Landscape]
 language: pt
-ai_written: false
+ai_written: true
 citation: cite.bib
 ---
 

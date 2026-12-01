@@ -4,7 +4,7 @@ date: 2023-03-26
 cover: assets/cover.jpg
 tags: [Sanitation, Regional Inequality, Minas Gerais]
 language: pt
-ai_written: false
+ai_written: true
 citation: cite.bib
 doi: https://doi.org/10.4000/confins.50249
 # Bounding box of the state of Minas Gerais, the study's unit of analysis.
