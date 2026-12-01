@@ -4,7 +4,7 @@ date: 2024-08-28
 cover: assets/cover.jpg
 tags: [Environmental Law, Remote Sensing, Semi-arid, Minas Gerais]
 language: pt
-ai_written: true
+ai_written: false
 citation: cite.bib
 doi: https://doi.org/10.21170/geonorte.2024.V.15.N.50.222.238
 # Approximate extent of the Minas Gerais semi-arid region.
