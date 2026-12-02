@@ -1170,6 +1170,35 @@ def render_site(site: Site, theme: Theme, out_dir: Path) -> list[Path]:
     return written
 
 
+def _featured_item(site: Site) -> Item | None:
+    """Resolve `[home].featured`: `"section/slug"`, `false` to hide, or default."""
+    raw = site.settings.home.get("featured")
+    if raw is False or raw == "":
+        return None
+    if raw is None:
+        pubs = site.sections.get("publications")
+        return pubs.items[0] if pubs and pubs.items else None
+    if not isinstance(raw, str):
+        raise ContentError(
+            f"{site.settings.source}: [home].featured must be 'section/slug' or false"
+        )
+
+    parts = raw.strip("/").split("/")
+    if len(parts) != 2 or not all(parts):
+        raise ContentError(
+            f"{site.settings.source}: [home].featured={raw!r} must be in 'section/slug' form"
+        )
+    section_name, slug = parts
+    section = site.sections.get(section_name)
+    if section is not None:
+        for item in section.items:
+            if item.slug == slug:
+                return item
+    raise ContentError(
+        f"{site.settings.source}: [home].featured points to {raw!r}, which does not exist"
+    )
+
+
 def _render_home(site: Site, theme: Theme) -> str:
     home = site.settings.home
     sections = site.sections
@@ -1190,6 +1219,7 @@ def _render_home(site: Site, theme: Theme) -> str:
         "home.html",
         active_nav="home",
         sections=sections,
+        featured=_featured_item(site),
         projects=newest("projects", int(home.get("projects", 2))),
         posts=newest("posts", int(home.get("posts", 1))),
         publications=newest("publications", int(home.get("publications", 1))),

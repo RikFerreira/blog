@@ -188,6 +188,27 @@ def test_the_home_page_links_on_to_each_section(rendered):
         assert href in html
 
 
+def test_home_featured_resolves_explicit_item_or_false_or_default(fixture_content, make_content):
+    from build import ContentError, _featured_item
+
+    site = load_site(fixture_content)
+    # Default falls back to newest publication
+    assert _featured_item(site).slug == "veredas"
+
+    # Explicit "section/slug" selects that item
+    site.settings.data.setdefault("home", {})["featured"] = "projects/veredas-monitor"
+    assert _featured_item(site).slug == "veredas-monitor"
+
+    # Explicit false disables the highlight
+    site.settings.data["home"]["featured"] = False
+    assert _featured_item(site) is None
+
+    # Unknown item fails the build
+    site.settings.data["home"]["featured"] = "projects/nonexistent"
+    with pytest.raises(ContentError, match="does not exist"):
+        _featured_item(site)
+
+
 # --------------------------------------------------------------------------
 # section indexes
 # --------------------------------------------------------------------------

@@ -14,10 +14,12 @@ tagline.en = "Geographer and GIS analyst. I work on applications of geographic d
 tagline.pt = "Geógrafo e analista de SIG. Trabalho com aplicações de bancos de dados geográficos e sensoriamento remoto, com ênfase em estudos ambientais."
 
 # How many of each the homepage shows, newest first.
+# `featured` picks the hero highlight as "section/slug", or `false` to hide it.
 [home]
 projects     = 3
 posts        = 3
 publications = 3
+featured     = "projects/wsnet"
 
 [[nav]]
 key = "home"

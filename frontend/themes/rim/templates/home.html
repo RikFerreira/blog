@@ -2,19 +2,19 @@
 {% from "partials/macros.html" import telemetry_row, item_actions %}
 
 {% block content %}
-{%- set lead_pub = publications[0] if publications else none %}
+{%- set lead_item = featured %}
 <section class="hero-ledge">
   <div class="container ledge-wrap">
-    {%- if lead_pub and lead_pub.cover %}
-    {%- set lead_title = labels(lead_pub, 'title') %}
-    {%- set lead_date = dates(lead_pub.date) %}
+    {%- if lead_item and lead_item.cover %}
+    {%- set lead_title = labels(lead_item, 'title') %}
+    {%- set lead_date = dates(lead_item.date) %}
     <figure class="nadir-frame ticks">
-      <a href="{{ url(lead_pub.url) }}" class="nadir-link">
-        <img src="{{ url(lead_pub.url ~ lead_pub.cover) }}" alt="" width="1280" height="460" fetchpriority="high" />
+      <a href="{{ url(lead_item.url) }}" class="nadir-link">
+        <img src="{{ url(lead_item.url ~ lead_item.cover) }}" alt="" width="1280" height="460" fetchpriority="high" />
       </a>
       <figcaption class="nadir-strip">
         <span class="nadir-name" {{ bi(lead_title) }}>{{ lead_title[default_lang] }}</span>
-        <time class="measure nadir-date" datetime="{{ lead_pub.date.isoformat() }}" {{ bi(lead_date) }}>{{ lead_date[default_lang] }}</time>
+        <time class="measure nadir-date" datetime="{{ lead_item.date.isoformat() }}" {{ bi(lead_date) }}>{{ lead_date[default_lang] }}</time>
       </figcaption>
     </figure>
     {%- endif %}
