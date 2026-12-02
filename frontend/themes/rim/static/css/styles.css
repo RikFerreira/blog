@@ -772,6 +772,17 @@ h2 {
   max-width: none;
 }
 
+.prose p,
+.prose li,
+.tel-summary,
+.project-summary,
+.article-lead,
+.cv-note,
+.cv-areas {
+  text-align: justify;
+  hyphens: auto;
+}
+
 .prose h2 {
   font-size: var(--text-2xl);
   margin-top: var(--space-xl);
