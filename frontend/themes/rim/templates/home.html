@@ -7,13 +7,14 @@
   <div class="container ledge-wrap">
     {%- if lead_pub and lead_pub.cover %}
     {%- set lead_title = labels(lead_pub, 'title') %}
+    {%- set lead_date = dates(lead_pub.date) %}
     <figure class="nadir-frame ticks">
       <a href="{{ url(lead_pub.url) }}" class="nadir-link">
         <img src="{{ url(lead_pub.url ~ lead_pub.cover) }}" alt="" width="1280" height="460" fetchpriority="high" />
       </a>
       <figcaption class="nadir-strip">
         <span class="nadir-name" {{ bi(lead_title) }}>{{ lead_title[default_lang] }}</span>
-        <span class="measure nadir-date">{{ lead_pub.date.isoformat() }}</span>
+        <time class="measure nadir-date" datetime="{{ lead_pub.date.isoformat() }}" {{ bi(lead_date) }}>{{ lead_date[default_lang] }}</time>
       </figcaption>
     </figure>
     {%- endif %}
@@ -26,8 +27,8 @@
         {%- endif %}
       </div>
       <div class="ledge-actions">
-        <a href="{{ url('/publications/') }}" class="btn btn--primary" {{ ui('home.explore_pubs') }}>{{ t('home.explore_pubs') }}</a>
-        <a href="{{ url('/projects/') }}" class="btn" {{ ui('home.explore_proj') }}>{{ t('home.explore_proj') }}</a>
+        <a href="{{ url('/publications/') }}" class="btn btn--primary" {{ ui('nav.publications') }}>{{ t('nav.publications') }}</a>
+        <a href="{{ url('/projects/') }}" class="btn" {{ ui('nav.projects') }}>{{ t('nav.projects') }}</a>
       </div>
     </div>
   </div>
@@ -43,9 +44,10 @@
     {%- for proj in projects %}
     {%- set proj_title = labels(proj, 'title') %}
     {%- set proj_sub = labels(proj, 'subtitle') %}
+    {%- set proj_date = dates(proj.date) %}
     <article class="well ticks project-well">
       <div class="project-copy">
-        <span class="measure project-date">{{ proj.date.isoformat() }}</span>
+        <time class="measure project-date" datetime="{{ proj.date.isoformat() }}" {{ bi(proj_date) }}>{{ proj_date[default_lang] }}</time>
         <h3><a href="{{ url(proj.url) }}" {{ bi(proj_title) }}>{{ proj_title[default_lang] }}</a></h3>
         {%- if proj_sub[default_lang] %}
         <p class="project-summary" {{ bi(proj_sub) }}>{{ proj_sub[default_lang] }}</p>
@@ -68,22 +70,6 @@
 </section>
 {%- endif %}
 
-{%- if publications %}
-<section class="rim-band">
-  <div class="container">
-    <div class="section-head">
-      <h2 {{ ui('home.publication') }}>{{ t('home.publication') }}</h2>
-      <a href="{{ url(sections['publications'].url) }}" class="section-link" {{ ui('action.all_publications') }}>{{ t('action.all_publications') }}</a>
-    </div>
-    <ul class="tel-list">
-      {%- for item in publications %}
-      {{ telemetry_row(item, sections['publications'], citations.get(item.slug)) }}
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-{%- endif %}
-
 {%- if posts %}
 <section class="rim-band">
   <div class="container">
@@ -94,6 +80,22 @@
     <ul class="tel-list">
       {%- for item in posts %}
       {{ telemetry_row(item, sections['posts']) }}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if publications %}
+<section class="rim-band">
+  <div class="container">
+    <div class="section-head">
+      <h2 {{ ui('home.publication') }}>{{ t('home.publication') }}</h2>
+      <a href="{{ url(sections['publications'].url) }}" class="section-link" {{ ui('action.all_publications') }}>{{ t('action.all_publications') }}</a>
+    </div>
+    <ul class="tel-list">
+      {%- for item in publications %}
+      {{ telemetry_row(item, sections['publications'], citations.get(item.slug)) }}
       {%- endfor %}
     </ul>
   </div>
@@ -116,12 +118,12 @@
       {%- endif %}
     </div>
     <div class="station-side">
-      <h3 {{ ui('home.links_heading') }}>{{ t('home.links_heading') }}</h3>
+      <h3 {{ ui('home.links') }}>{{ t('home.links') }}</h3>
       <ul class="station-links">
         {%- for link in settings.links %}
         <li>
           <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
-            <span>{{ link.label }}</span>
+            <span class="station-link-label">{{ icon(link.icon, 16) }}<span>{{ link.label }}</span></span>
             {{ icon('external', 15) }}
           </a>
         </li>

@@ -1,49 +1,47 @@
-# Strings da interface para o tema Rim.
+# Strings da interface para o tema Rim (alinhadas com blog-plain).
 [meta]
 html_lang = "pt-BR"
 
 [nav]
 home         = "Início"
 projects     = "Projetos"
-posts        = "Registros"
+posts        = "Posts"
 publications = "Publicações"
-about        = "Perfil"
+about        = "CV"
 
 [home]
-active_projects = "Sistemas e projetos ativos"
-post            = "Registros recentes"
-publication     = "Estudos publicados"
-cv              = "Atuação atual"
-explore_pubs    = "Ver publicações"
-explore_proj    = "Ver projetos"
-links_heading   = "Índices externos"
+active_projects = "Projetos ativos"
+post            = "Posts"
+publication     = "Publicações"
+cv              = "CV"
+links           = "Links"
 
 [action]
 menu             = "Menu"
 all_projects     = "Todos os projetos"
-all_posts        = "Todos os registros"
+all_posts        = "Todos os posts"
 all_publications = "Todas as publicações"
-full_cv          = "Perfil completo"
-source_code      = "Código"
+full_cv          = "CV completo"
+source_code      = "Código-fonte"
 open             = "Abrir"
-read_post        = "Ler"
+read_post        = "Ler o post"
 cite             = "Citar"
-copy_citation    = "Copiar"
+copy_citation    = "Copiar a citação"
 doi              = "DOI"
 aoi_map          = "Mapa de AOIs"
 clear            = "Limpar"
-print            = "Imprimir"
+print            = "Imprimir / PDF"
 back             = "Voltar"
 
 [filter]
-all = "Todos"
+all = "Todas"
 
 [item]
 draft             = "Rascunho"
 ai_written        = "Com apoio de IA"
 human_written     = "Escrito por humano"
 original_language = "Exibido no idioma em que foi escrito"
-empty_section     = "Nenhum registro publicado nesta seção."
+empty_section     = "Nenhum item publicado nesta seção ainda."
 
 [cv]
 experience      = "Experiência"

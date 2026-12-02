@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import item_actions, cite_block %}
+{% from "partials/macros.html" import item_actions, authorship_badge, cite_block %}
 
 {% block content %}
 {%- set title = labels(item, 'title') %}
@@ -21,11 +21,7 @@
       <div class="article-meta-bar">
         <div class="tel-meta">
           {%- if item.draft %}<span class="tag tag-draft" {{ ui('item.draft') }}>{{ t('item.draft') }}</span>{% endif %}
-          {%- if item.ai_written %}
-          <span class="tag">{{ icon('ai', 13) }}<span {{ ui('item.ai_written') }}>{{ t('item.ai_written') }}</span></span>
-          {%- else %}
-          <span class="tag">{{ icon('pen', 13) }}<span {{ ui('item.human_written') }}>{{ t('item.human_written') }}</span></span>
-          {%- endif %}
+          {{ authorship_badge(item) }}
           {%- if item.languages | length < settings.languages | length %}
           <span class="tag" {{ ui('item.original_language') }}>{{ t('item.original_language') }}</span>
           {%- endif %}

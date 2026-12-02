@@ -1,38 +1,36 @@
-# Interface strings for Rim theme.
+# Interface strings for Rim theme (aligned with blog-plain).
 [meta]
 html_lang = "en"
 
 [nav]
 home         = "Home"
 projects     = "Projects"
-posts        = "Log"
+posts        = "Posts"
 publications = "Publications"
-about        = "Profile"
+about        = "CV"
 
 [home]
-active_projects = "Active systems and projects"
-post            = "Field log"
-publication     = "Published studies"
-cv              = "Current station"
-explore_pubs    = "Inspect publications"
-explore_proj    = "View projects"
-links_heading   = "External indexes"
+active_projects = "Active projects"
+post            = "Posts"
+publication     = "Publications"
+cv              = "CV"
+links           = "Links"
 
 [action]
 menu             = "Menu"
 all_projects     = "All projects"
-all_posts        = "All logs"
+all_posts        = "All posts"
 all_publications = "All publications"
-full_cv          = "Full profile"
-source_code      = "Source"
+full_cv          = "Full CV"
+source_code      = "Source code"
 open             = "Open"
-read_post        = "Read"
+read_post        = "Read post"
 cite             = "Cite"
-copy_citation    = "Copy"
+copy_citation    = "Copy citation"
 doi              = "DOI"
 aoi_map          = "AOI map"
 clear            = "Clear"
-print            = "Print"
+print            = "Print / PDF"
 back             = "Back"
 
 [filter]
@@ -43,7 +41,7 @@ draft             = "Draft"
 ai_written        = "AI-assisted"
 human_written     = "Human-written"
 original_language = "Shown in the language it was written in"
-empty_section     = "No entries recorded in this section."
+empty_section     = "No entries published in this section yet."
 
 [cv]
 experience      = "Experience"

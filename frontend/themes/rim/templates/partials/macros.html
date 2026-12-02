@@ -2,36 +2,58 @@
 
 {% macro item_actions(item, section) -%}
 {%- if section.kind == 'publication' -%}
-  {%- if item.citation %}<button type="button" class="sq-btn" data-cite-target="cite-{{ item.slug }}" aria-expanded="false" {{ action('action.cite') }}><span {{ ui('action.cite') }}>{{ t('action.cite') }}</span></button>{% endif %}
-  {%- if item.doi %}<a href="{{ item.doi_url }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.doi') }}><span>DOI</span></a>{% endif %}
-  {%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.open') }}><span {{ ui('action.open') }}>{{ t('action.open') }}</span></a>{% endif %}
+  {%- if item.citation %}<button type="button" class="sq-btn" data-cite-target="cite-{{ item.slug }}" aria-expanded="false" {{ action('action.cite') }}>{{ icon('quote', 14) }}<span {{ ui('action.cite') }}>{{ t('action.cite') }}</span></button>{% endif %}
+  {%- if item.doi %}<a href="{{ item.doi_url }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.doi') }}>{{ icon('pdf', 14) }}<span {{ ui('action.doi') }}>{{ t('action.doi') }}</span></a>{% endif %}
+  {%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.open') }}>{{ icon('external', 14) }}<span {{ ui('action.open') }}>{{ t('action.open') }}</span></a>{% endif %}
 {%- elif section.kind == 'project' -%}
-  {%- if item.source_repo %}<a href="{{ item.source_repo }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.source_code') }}><span {{ ui('action.source_code') }}>{{ t('action.source_code') }}</span></a>{% endif %}
-  {%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.open') }}><span {{ ui('action.open') }}>{{ t('action.open') }}</span></a>{% endif %}
+  {%- if item.source_repo %}<a href="{{ item.source_repo }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.source_code') }}>{{ icon('code', 14) }}<span {{ ui('action.source_code') }}>{{ t('action.source_code') }}</span></a>{% endif %}
+  {%- if item.external_link %}<a href="{{ item.external_link }}" target="_blank" rel="noopener noreferrer" class="sq-btn" {{ action('action.open') }}>{{ icon('external', 14) }}<span {{ ui('action.open') }}>{{ t('action.open') }}</span></a>{% endif %}
 {%- else -%}
-  <a href="{{ url(item.url) }}" class="sq-btn" {{ action('action.read_post') }}><span {{ ui('action.read_post') }}>{{ t('action.read_post') }}</span></a>
+  <a href="{{ url(item.url) }}" class="sq-btn" {{ action('action.read_post') }}>{{ icon('external', 14) }}<span {{ ui('action.read_post') }}>{{ t('action.read_post') }}</span></a>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro authorship_badge(item) -%}
+{%- if item.ai_written -%}
+<span class="tag tag-ai">{{ icon('ai', 13) }}<span {{ ui('item.ai_written') }}>{{ t('item.ai_written') }}</span></span>
+{%- else -%}
+<span class="tag tag-human">{{ icon('pen', 13) }}<span {{ ui('item.human_written') }}>{{ t('item.human_written') }}</span></span>
 {%- endif -%}
 {%- endmacro %}
 
 {% macro cite_block(item, citation) -%}
 <div id="cite-{{ item.slug }}" class="cite-block hidden">
   <p id="cite-{{ item.slug }}-text" class="cite-text">{{ citation }}</p>
-  <button type="button" class="sq-btn" data-copy-target="cite-{{ item.slug }}-text" {{ action('action.copy_citation') }}><span {{ ui('action.copy_citation') }}>{{ t('action.copy_citation') }}</span></button>
+  <button type="button" class="sq-btn" data-copy-target="cite-{{ item.slug }}-text" {{ action('action.copy_citation') }}>{{ icon('copy', 14) }}<span {{ ui('action.copy_citation') }}>{{ t('action.copy_citation') }}</span></button>
 </div>
 {%- endmacro %}
 
 {% macro telemetry_row(item, section, citation=none) -%}
 {%- set title = labels(item, 'title') -%}
 {%- set subtitle = labels(item, 'subtitle') -%}
+{%- set date_line = dates(item.date) -%}
 <li class="tel-row" data-list-item data-category="{{ categories(item, section) }}"{% if item.aoi_wkt %} data-aoi="{{ item.slug }}"{% endif %}>
   <div class="tel-grid">
-    <div class="tel-date measure">
-      <time datetime="{{ item.date.isoformat() }}">{{ item.date.isoformat() }}</time>
-      {%- if item.languages %}
-      <span class="lang-mark">{{ item.languages | join(' / ') | upper }}</span>
+    <div class="tel-thumb">
+      {%- if item.cover %}
+      <a href="{{ url(item.url) }}" class="thumb-frame" aria-hidden="true" tabindex="-1">
+        <img src="{{ url(item.url ~ item.cover) }}" alt="" width="160" height="106" loading="lazy" />
+      </a>
+      {%- else %}
+      <div class="thumb-placeholder measure" aria-hidden="true">{{ item.date.year }}</div>
       {%- endif %}
     </div>
     <div class="tel-main">
+      <div class="tel-date measure">
+        {%- if section.kind == 'publication' %}
+        <time datetime="{{ item.date.isoformat() }}">{{ item.date.year }}</time>
+        {%- else %}
+        <time datetime="{{ item.date.isoformat() }}" {{ bi(date_line) }}>{{ date_line[default_lang] }}</time>
+        {%- endif %}
+        {%- if item.languages %}
+        <span class="lang-mark">{{ item.languages | join(' / ') | upper }}</span>
+        {%- endif %}
+      </div>
       <h3 class="tel-title">
         <a href="{{ url(item.url) }}" {{ bi(title) }}>{{ title[default_lang] }}</a>
       </h3>
@@ -40,7 +62,8 @@
       {%- endif %}
       <div class="tel-meta">
         {%- if item.draft %}<span class="tag tag-draft" {{ ui('item.draft') }}>{{ t('item.draft') }}</span>{% endif %}
-        {%- for tag in item.tags[:3] %}
+        {{ authorship_badge(item) }}
+        {%- for tag in item.tags[:2] %}
         <span class="tag">{{ tag }}</span>
         {%- endfor %}
       </div>
