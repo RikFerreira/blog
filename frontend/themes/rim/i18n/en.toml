@@ -1,0 +1,71 @@
+# Interface strings for Rim theme.
+[meta]
+html_lang = "en"
+
+[nav]
+home         = "Home"
+projects     = "Projects"
+posts        = "Log"
+publications = "Publications"
+about        = "Profile"
+
+[home]
+active_projects = "Active systems and projects"
+post            = "Field log"
+publication     = "Published studies"
+cv              = "Current station"
+explore_pubs    = "Inspect publications"
+explore_proj    = "View projects"
+links_heading   = "External indexes"
+
+[action]
+menu             = "Menu"
+all_projects     = "All projects"
+all_posts        = "All logs"
+all_publications = "All publications"
+full_cv          = "Full profile"
+source_code      = "Source"
+open             = "Open"
+read_post        = "Read"
+cite             = "Cite"
+copy_citation    = "Copy"
+doi              = "DOI"
+aoi_map          = "AOI map"
+clear            = "Clear"
+print            = "Print"
+back             = "Back"
+
+[filter]
+all = "All"
+
+[item]
+draft             = "Draft"
+ai_written        = "AI-assisted"
+human_written     = "Human-written"
+original_language = "Shown in the language it was written in"
+empty_section     = "No entries recorded in this section."
+
+[cv]
+experience      = "Experience"
+education       = "Education"
+talks           = "Talks"
+technical_areas = "Technical areas"
+current         = "Current"
+
+[map]
+title    = "Areas of interest"
+no_areas = "No area of interest recorded yet"
+
+[month]
+jan = "Jan"
+feb = "Feb"
+mar = "Mar"
+apr = "Apr"
+may = "May"
+jun = "Jun"
+jul = "Jul"
+aug = "Aug"
+sep = "Sep"
+oct = "Oct"
+nov = "Nov"
+dec = "Dec"

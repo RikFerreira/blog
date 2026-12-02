@@ -3,7 +3,7 @@
 [site]
 title            = "rikalves.com"
 base_url         = "/"
-theme            = "blog-plain"
+theme            = "rim"
 default_language = "en"
 languages        = ["en", "pt"]
 
@@ -72,10 +72,10 @@ label = "LinkedIn"
 [map]
 style        = "https://api.maptiler.com/maps/dataviz-light/style.json?key=${MAP_TILES_KEY}"
 max_vertices = 500
-line_color   = "#111111"
+line_color   = "#e6e2da"
 line_width   = 1.9
-fill_color   = "#111111"
-fill_opacity = 0.06
-active_color = "#c83223"
+fill_color   = "#e6e2da"
+fill_opacity = 0.08
+active_color = "#eb8634"
 padding      = 24
 max_zoom     = 9

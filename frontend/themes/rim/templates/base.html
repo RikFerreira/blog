@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="{{ lang_tag(settings.default_language) }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{% if page_title %}{{ page_title }} — {{ settings.title }}{% else %}{{ settings.title }}{% endif %}{% endblock %}</title>
+  <meta name="description" content="{{ page_description or translated(settings.profile.get('tagline', '')) }}" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url('css/tokens.css') }}" />
+  <link rel="stylesheet" href="{{ url('css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url('css/styles.css') }}" />
+  {%- block head %}{% endblock %}
+</head>
+<body>
+  <header class="instrument-header no-print">
+    <div class="container header-inner">
+      <a href="{{ url('/') }}" class="wordmark" aria-label="{{ settings.title }}">{{ settings.title }}</a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        {%- for link in settings.nav %}
+        <a href="{{ url(link.url) }}" class="nav-link{% if active_nav == link.key %} is-active{% endif %}" {{ ui('nav.' ~ link.key) }}>{{ t('nav.' ~ link.key) }}</a>
+        {%- endfor %}
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          {%- for code in settings.languages %}
+          <button type="button" class="lang-btn{% if code == default_lang %} is-active{% endif %}" data-lang="{{ code }}" aria-pressed="{{ 'true' if code == default_lang else 'false' }}">{{ code | upper }}</button>
+          {%- endfor %}
+        </div>
+        <button type="button" id="btn-mobile-menu" class="menu-btn" aria-expanded="false" aria-controls="mobile-drawer" {{ action('action.menu') }}>{{ icon('menu', 18) }}</button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer hidden">
+      <div class="container drawer-inner">
+        <nav class="drawer-nav" aria-label="Mobile">
+          {%- for link in settings.nav %}
+          <a href="{{ url(link.url) }}" class="nav-link{% if active_nav == link.key %} is-active{% endif %}" {{ ui('nav.' ~ link.key) }}>{{ t('nav.' ~ link.key) }}</a>
+          {%- endfor %}
+        </nav>
+        <div class="drawer-links">
+          {%- for item in settings.links %}
+          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+{% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-mast">
+        <p class="footer-title">{{ settings.profile.get('name', settings.title) }}</p>
+        {%- if settings.profile.get('tagline') %}
+        <p class="footer-note" {{ bi_toml(settings.profile.tagline) }}>{{ translated(settings.profile.tagline) }}</p>
+        {%- endif %}
+      </div>
+      <div class="footer-nav-wrap">
+        <ul class="footer-links">
+          {%- for link in settings.nav %}
+          <li><a href="{{ url(link.url) }}" {{ ui('nav.' ~ link.key) }}>{{ t('nav.' ~ link.key) }}</a></li>
+          {%- endfor %}
+        </ul>
+        <ul class="footer-links">
+          {%- for item in settings.links %}
+          <li><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url('js/site.js') }}"></script>
+  {%- block scripts %}{% endblock %}
+</body>
+</html>

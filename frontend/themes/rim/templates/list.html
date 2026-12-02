@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import telemetry_row %}
+
+{% block content %}
+<section class="page-band">
+  <div class="container">
+    <header class="page-header">
+      <div class="page-header-main">
+        <h1 {{ ui('nav.' ~ section.name) }}>{{ t('nav.' ~ section.name) }}</h1>
+        {%- if section.filter_options %}
+        <div class="filter-bar" role="group" aria-label="Filter">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" {{ ui('filter.all') }}>{{ t('filter.all') }}</button>
+          {%- for option in section.filter_options %}
+          {%- if section.filter == 'language' %}
+          <button type="button" class="filter-btn" data-filter="{{ option }}" aria-pressed="false">{{ option | upper }}</button>
+          {%- else %}
+          <button type="button" class="filter-btn" data-filter="{{ slugify(option) }}" aria-pressed="false">{{ option }}</button>
+          {%- endif %}
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+      {%- if section.map %}
+      <button type="button" id="btn-aoi" class="btn" aria-expanded="false" aria-controls="aoi-drawer" {{ action('action.aoi_map') }}>{{ icon('map', 16) }}<span {{ ui('action.aoi_map') }}>{{ t('action.aoi_map') }}</span></button>
+      {%- endif %}
+    </header>
+
+    {%- if map_config %}
+    {% include "partials/aoi_map.html" %}
+    {%- endif %}
+
+    {%- if section.items %}
+    <ul class="tel-list">
+      {%- for item in section.items %}
+      {{ telemetry_row(item, section, citations.get(item.slug)) }}
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty-note" {{ ui('item.empty_section') }}>{{ t('item.empty_section') }}</p>
+    {%- endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{%- if map_config %}
+  <link rel="stylesheet" href="{{ url('vendor/maplibre/maplibre-gl.css') }}" />
+  <script src="{{ url('js/aoi-map.js') }}"></script>
+{%- endif %}
+{% endblock %}

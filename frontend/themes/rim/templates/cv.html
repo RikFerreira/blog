@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% macro cv_block(title_key, entries) -%}
+<section class="cv-section">
+  <h2 class="cv-heading" {{ ui(title_key) }}>{{ t(title_key) }}</h2>
+  <div class="cv-list">
+    {%- for entry in entries %}
+    <div class="cv-row">
+      {%- if entry.get('current') %}
+      <span class="cv-period cv-current" {{ bi_toml(entry.label) }}>{{ translated(entry.label) }}</span>
+      {%- elif entry.get('period') %}
+      <span class="cv-period measure">{{ entry.period }}</span>
+      {%- elif entry.get('label') %}
+      <span class="cv-period" {{ bi_toml(entry.label) }}>{{ translated(entry.label) }}</span>
+      {%- else %}
+      <span class="cv-period"></span>
+      {%- endif %}
+      <div class="cv-detail">
+        <div class="cv-role" {{ bi_toml(entry.role) }}>{{ translated(entry.role) }}</div>
+        {%- if entry.get('note') %}
+        <p class="cv-note" {{ bi_toml(entry.note) }}>{{ translated(entry.note) }}</p>
+        {%- endif %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% block content %}
+<div class="page-band">
+  <div class="container">
+    <header class="page-header">
+      <div class="page-header-main">
+        <h1 {{ ui('nav.' ~ section.name) }}>{{ t('nav.' ~ section.name) }}</h1>
+        {%- if settings.profile.get('tagline') %}
+        <p class="lead" {{ bi_toml(settings.profile.tagline) }}>{{ translated(settings.profile.tagline) }}</p>
+        {%- endif %}
+      </div>
+      <button type="button" onclick="window.print()" class="btn no-print" {{ action('action.print') }}>{{ icon('printer', 16) }}<span {{ ui('action.print') }}>{{ t('action.print') }}</span></button>
+    </header>
+
+    <div class="cv-stack">
+      {%- if section.data.get('experience') %}
+      {{ cv_block('cv.experience', section.data.experience) }}
+      {%- endif %}
+      {%- if section.data.get('education') %}
+      {{ cv_block('cv.education', section.data.education) }}
+      {%- endif %}
+      {%- if section.data.get('talks') %}
+      {{ cv_block('cv.talks', section.data.talks) }}
+      {%- endif %}
+      {%- if section.data.get('technical_areas') %}
+      <section class="cv-section">
+        <h2 class="cv-heading" {{ ui('cv.technical_areas') }}>{{ t('cv.technical_areas') }}</h2>
+        <p class="cv-areas" {{ bi_toml(section.data.technical_areas) }}>{{ translated(section.data.technical_areas) }}</p>
+      </section>
+      {%- endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

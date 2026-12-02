@@ -1,0 +1,71 @@
+# Strings da interface para o tema Rim.
+[meta]
+html_lang = "pt-BR"
+
+[nav]
+home         = "Início"
+projects     = "Projetos"
+posts        = "Registros"
+publications = "Publicações"
+about        = "Perfil"
+
+[home]
+active_projects = "Sistemas e projetos ativos"
+post            = "Registros recentes"
+publication     = "Estudos publicados"
+cv              = "Atuação atual"
+explore_pubs    = "Ver publicações"
+explore_proj    = "Ver projetos"
+links_heading   = "Índices externos"
+
+[action]
+menu             = "Menu"
+all_projects     = "Todos os projetos"
+all_posts        = "Todos os registros"
+all_publications = "Todas as publicações"
+full_cv          = "Perfil completo"
+source_code      = "Código"
+open             = "Abrir"
+read_post        = "Ler"
+cite             = "Citar"
+copy_citation    = "Copiar"
+doi              = "DOI"
+aoi_map          = "Mapa de AOIs"
+clear            = "Limpar"
+print            = "Imprimir"
+back             = "Voltar"
+
+[filter]
+all = "Todos"
+
+[item]
+draft             = "Rascunho"
+ai_written        = "Com apoio de IA"
+human_written     = "Escrito por humano"
+original_language = "Exibido no idioma em que foi escrito"
+empty_section     = "Nenhum registro publicado nesta seção."
+
+[cv]
+experience      = "Experiência"
+education       = "Formação"
+talks           = "Palestras"
+technical_areas = "Áreas técnicas"
+current         = "Atual"
+
+[map]
+title    = "Áreas de interesse"
+no_areas = "Nenhuma área de interesse registrada ainda"
+
+[month]
+jan = "Jan"
+feb = "Fev"
+mar = "Mar"
+apr = "Abr"
+may = "Mai"
+jun = "Jun"
+jul = "Jul"
+aug = "Ago"
+sep = "Set"
+oct = "Out"
+nov = "Nov"
+dec = "Dez"

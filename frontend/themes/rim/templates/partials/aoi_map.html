@@ -1,0 +1,8 @@
+<div id="aoi-drawer" class="aoi-drawer hidden">
+  <div class="aoi-head">
+    <span class="aoi-title" {{ ui('map.title') }}>{{ t('map.title') }}</span>
+    <button type="button" id="btn-aoi-clear" class="sq-btn hidden" data-aoi-select="all" {{ ui('action.clear') }}>{{ t('action.clear') }}</button>
+  </div>
+  <div id="aoi-map" class="aoi-map"></div>
+</div>
+<script id="aoi-config" type="application/json">{{ json_for_script(map_config) }}</script>

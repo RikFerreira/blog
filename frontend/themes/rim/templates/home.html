@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import telemetry_row, item_actions %}
+
+{% block content %}
+{%- set lead_pub = publications[0] if publications else none %}
+<section class="hero-ledge">
+  <div class="container ledge-wrap">
+    {%- if lead_pub and lead_pub.cover %}
+    {%- set lead_title = labels(lead_pub, 'title') %}
+    <figure class="nadir-frame ticks">
+      <a href="{{ url(lead_pub.url) }}" class="nadir-link">
+        <img src="{{ url(lead_pub.url ~ lead_pub.cover) }}" alt="" width="1280" height="460" fetchpriority="high" />
+      </a>
+      <figcaption class="nadir-strip">
+        <span class="nadir-name" {{ bi(lead_title) }}>{{ lead_title[default_lang] }}</span>
+        <span class="measure nadir-date">{{ lead_pub.date.isoformat() }}</span>
+      </figcaption>
+    </figure>
+    {%- endif %}
+
+    <div class="ledge-base">
+      <div class="ledge-copy">
+        <h1>{{ settings.profile.get('name', '') }}</h1>
+        {%- if settings.profile.get('tagline') %}
+        <p class="lead ledge-lead" {{ bi_toml(settings.profile.tagline) }}>{{ translated(settings.profile.tagline) }}</p>
+        {%- endif %}
+      </div>
+      <div class="ledge-actions">
+        <a href="{{ url('/publications/') }}" class="btn btn--primary" {{ ui('home.explore_pubs') }}>{{ t('home.explore_pubs') }}</a>
+        <a href="{{ url('/projects/') }}" class="btn" {{ ui('home.explore_proj') }}>{{ t('home.explore_proj') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if projects %}
+<section class="rim-band">
+  <div class="container">
+    <div class="section-head">
+      <h2 {{ ui('home.active_projects') }}>{{ t('home.active_projects') }}</h2>
+      <a href="{{ url(sections['projects'].url) }}" class="section-link" {{ ui('action.all_projects') }}>{{ t('action.all_projects') }}</a>
+    </div>
+    {%- for proj in projects %}
+    {%- set proj_title = labels(proj, 'title') %}
+    {%- set proj_sub = labels(proj, 'subtitle') %}
+    <article class="well ticks project-well">
+      <div class="project-copy">
+        <span class="measure project-date">{{ proj.date.isoformat() }}</span>
+        <h3><a href="{{ url(proj.url) }}" {{ bi(proj_title) }}>{{ proj_title[default_lang] }}</a></h3>
+        {%- if proj_sub[default_lang] %}
+        <p class="project-summary" {{ bi(proj_sub) }}>{{ proj_sub[default_lang] }}</p>
+        {%- endif %}
+        <div class="tel-meta">
+          {%- for tag in proj.tags[:4] %}
+          <span class="tag">{{ tag }}</span>
+          {%- endfor %}
+        </div>
+        <div class="project-actions">{{ item_actions(proj, sections['projects']) }}</div>
+      </div>
+      {%- if proj.cover %}
+      <figure class="photo-plate">
+        <img src="{{ url(proj.url ~ proj.cover) }}" alt="" width="760" height="480" loading="lazy" />
+      </figure>
+      {%- endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if publications %}
+<section class="rim-band">
+  <div class="container">
+    <div class="section-head">
+      <h2 {{ ui('home.publication') }}>{{ t('home.publication') }}</h2>
+      <a href="{{ url(sections['publications'].url) }}" class="section-link" {{ ui('action.all_publications') }}>{{ t('action.all_publications') }}</a>
+    </div>
+    <ul class="tel-list">
+      {%- for item in publications %}
+      {{ telemetry_row(item, sections['publications'], citations.get(item.slug)) }}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if posts %}
+<section class="rim-band">
+  <div class="container">
+    <div class="section-head">
+      <h2 {{ ui('home.post') }}>{{ t('home.post') }}</h2>
+      <a href="{{ url(sections['posts'].url) }}" class="section-link" {{ ui('action.all_posts') }}>{{ t('action.all_posts') }}</a>
+    </div>
+    <ul class="tel-list">
+      {%- for item in posts %}
+      {{ telemetry_row(item, sections['posts']) }}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- if current_role %}
+<section class="rim-band band-sunk">
+  <div class="container station-grid">
+    <div class="station-main">
+      <h2 {{ ui('home.cv') }}>{{ t('home.cv') }}</h2>
+      <p class="station-role" {{ bi_toml(current_role.role) }}>{{ translated(current_role.role) }}</p>
+      {%- if current_role.get('note') %}
+      <p class="station-note" {{ bi_toml(current_role.note) }}>{{ translated(current_role.note) }}</p>
+      {%- endif %}
+      {%- if cv_section %}
+      <div class="station-cta">
+        <a href="{{ url(cv_section.url) }}" class="btn" {{ ui('action.full_cv') }}>{{ t('action.full_cv') }}</a>
+      </div>
+      {%- endif %}
+    </div>
+    <div class="station-side">
+      <h3 {{ ui('home.links_heading') }}>{{ t('home.links_heading') }}</h3>
+      <ul class="station-links">
+        {%- for link in settings.links %}
+        <li>
+          <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ link.label }}</span>
+            {{ icon('external', 15) }}
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endif %}
+{% endblock %}

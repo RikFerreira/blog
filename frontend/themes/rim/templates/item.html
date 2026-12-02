@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import item_actions, cite_block %}
+
+{% block content %}
+{%- set title = labels(item, 'title') %}
+{%- set subtitle = labels(item, 'subtitle') %}
+{%- set line = dates(item.date) %}
+<article class="page-band">
+  <div class="container article-wrap">
+    <div class="article-top">
+      <a href="{{ url(section.url) }}" class="back-link">{{ icon('arrow_left', 16) }}<span {{ ui('nav.' ~ section.name) }}>{{ t('nav.' ~ section.name) }}</span></a>
+      <time class="measure article-date" datetime="{{ item.date.isoformat() }}" {{ bi(line) }}>{{ line[default_lang] }}</time>
+    </div>
+
+    <header class="article-header">
+      <h1 class="display-s" {{ bi(title) }}>{{ title[default_lang] }}</h1>
+      {%- if subtitle[default_lang] %}
+      <p class="lead article-lead" {{ bi(subtitle) }}>{{ subtitle[default_lang] }}</p>
+      {%- endif %}
+
+      <div class="article-meta-bar">
+        <div class="tel-meta">
+          {%- if item.draft %}<span class="tag tag-draft" {{ ui('item.draft') }}>{{ t('item.draft') }}</span>{% endif %}
+          {%- if item.ai_written %}
+          <span class="tag">{{ icon('ai', 13) }}<span {{ ui('item.ai_written') }}>{{ t('item.ai_written') }}</span></span>
+          {%- else %}
+          <span class="tag">{{ icon('pen', 13) }}<span {{ ui('item.human_written') }}>{{ t('item.human_written') }}</span></span>
+          {%- endif %}
+          {%- if item.languages | length < settings.languages | length %}
+          <span class="tag" {{ ui('item.original_language') }}>{{ t('item.original_language') }}</span>
+          {%- endif %}
+          {%- for tag in item.tags %}
+          <span class="tag">{{ tag }}</span>
+          {%- endfor %}
+        </div>
+        {%- if section.kind in ('publication', 'project') %}
+        <div class="tel-actions">{{ item_actions(item, section) }}</div>
+        {%- endif %}
+      </div>
+    </header>
+
+    {%- if item.cover %}
+    <figure class="photo-plate ticks article-cover">
+      <img src="{{ url(item.url ~ item.cover) }}" alt="" width="960" height="540" fetchpriority="high" />
+    </figure>
+    {%- endif %}
+
+    <div class="prose" data-lang-bodies>
+      {%- for body in bodies %}
+      <div data-lang-body="{{ body.language }}"{% if body.is_default %} data-lang-default{% else %} class="hidden"{% endif %}>
+        {{ body.html }}
+      </div>
+      {%- endfor %}
+    </div>
+
+    {%- if citation %}
+    {{ cite_block(item, citation) }}
+    {%- endif %}
+  </div>
+</article>
+{% endblock %}
